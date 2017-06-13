@@ -161,7 +161,7 @@ In your JavaScript code (either in your HTML page or in a separate JavaScript fi
 
 **Example**
 
-In the following example for the Data-Table add-in, the initialization function creates a dashboard object, and uses that to create a worksheet object that is then used to populate a selection menu (defined in the HTML web page for the add-in) with the names of the available worksheets.
+In the following example for the Data-Table add-in, the initialization function instantiates a dashboard add-in. The add-in gets a dashboard object, which is then used to create a worksheets object. The worksheets populate a selection menu (defined in the HTML web page for the add-in) with the names of the available worksheets.
 
       tableau.addin.initializeAsync();  
       // need to update sample to current API 
