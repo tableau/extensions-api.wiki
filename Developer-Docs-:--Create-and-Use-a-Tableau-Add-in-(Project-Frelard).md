@@ -148,11 +148,11 @@ Your web app must include an HTML page. This page should link to the Frelard Jav
 
 #### Initialize the add-in and call Frelard API functions
 
-In your JavaScript code (either in your HTML page or in a separate JavaScript file), you first need to initalize the add-in. To do this, you call `tableau.addin.initializeAsync()`. The function has two parameters. The first is optional and specifies bootstrap options. The second parameter is for a callback function that gets called after the initial bootstrap operation is complete.
+In your JavaScript code (either in your HTML page or in a separate JavaScript file), you first need to initialize the add-in. To do this, you call `tableau.addin.initializeAsync()`. The function returns after the initial bootstrap operation is complete and the add-in is available for use.
 
 **Syntax:**
 
-`tableau.frelard.initialize(options, initializedCallback )`
+`tableau.addin.initializeAsync()`
 
 **Example**
 
