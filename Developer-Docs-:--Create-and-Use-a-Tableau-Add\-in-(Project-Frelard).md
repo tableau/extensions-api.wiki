@@ -64,7 +64,7 @@ The manifest file (`ADDIN-NAME.tflx`) is an XML file that describes the add-in a
         </manifest>
 
 1.  To make the add-in avaliable in Tableau, you need to place the manifest file in an `Addins` folder under your `My Tableau Repository (Beta)` folder. `PATH\Documents\My Tableau Repository (Beta)\Addins` See [Elements of the manifest file](#elements-of-the-manifest-file) for more information.
-    ![](https://prerelease.tableau.com/public/493/Frelard_addins.png)
+    ![](https://github.com/tableau/ProjectFrelard/blob/master/assets/frelard_addins1.png)
 
 #### Elements of the manifest file
 
@@ -156,14 +156,12 @@ In your JavaScript code (either in your HTML page or in a separate JavaScript fi
 
 **Example**
 
-In the following example for the Data-Table add-in, the callback function creates a dashboard object, and uses that to create a worksheet object that is then used to populate a selection menu (defined in the HTML web page for the add-in) with the names of the available worksheets.
+In the following example for the Data-Table add-in, the initialization function creates a dashboard object, and uses that to create a worksheet object that is then used to populate a selection menu (defined in the HTML web page for the add-in) with the names of the available worksheets.
 
       tableau.addin.initializeAsync();  
-      // need new sample to match current API 
-      // old - tableau.frelard.initialize(null, function() {
-      // old - console.log("Data demo Frelard plugin is initialized");
+      // need to update sample to current API 
 
-      var dashboard = tableau.frelard.dashboardContent.getDashboard();
+      var dashboard = tableau.addin.dashboardContent.getDashboard();
       var worksheets = dashboard.getWorksheets();
       
       $('#select-sheet').empty();
@@ -178,13 +176,13 @@ In the following example for the Data-Table add-in, the callback function create
 
 ---------- *TBD* ------------
 
-Step 5. Include a sample project they can use as scaffolding
+Step 5. Include a sample project to use as scaffolding
 
 ### Overview and Reference
 
 6. Section about the app model and how the js library bootstraps things
 
-7. List of the API functions in Frelard (this will evolve regularly) *TBD GitHub link?*
+7. List of the API functions in Frelard (this will evolve regularly) *link to ref page*
 
 ### Debugging the Frelard add-in
 
