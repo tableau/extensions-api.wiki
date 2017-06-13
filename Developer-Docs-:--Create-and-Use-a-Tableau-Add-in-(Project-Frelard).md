@@ -1,10 +1,12 @@
+
+***
 Project Frelard allows developers to create add-ins which extend the functionality of Tableau.
 
 Project Frelard provides a framework and a rich set of JavaScript APIs to support different types of add-ins. For example, a dashboard add-in extends the Tableau dashboard by enabling an embedded iframe within the dashboard that you can use to host your web app. After the add-in is initialized and registered, your web app has access and secure two-way communication with the dashboard objects.
 
 An add-in, or extension, consists of a manifest file and a web page that uses a Tableau-provided JavaScript library. The Frelard add-ins are supported on Tableau Desktop and Tableau Server.
 
-In this section
+**In this section**
 
 -   [Download and install Tableau Desktop (for Frelard)](#download-and-install-tableau-desktop-for-frelard)
 -   [Create an Add-in](#create-an-add-in)
@@ -146,7 +148,7 @@ Your web app must include an HTML page. This page should link to the Frelard Jav
 
 #### Initialize the add-in and call Frelard API functions
 
-In your JavaScript code (either in your HTML page or in a separate JavaScript file), you first need to initalize the add-in. To do this, you call `tableau.frelard.initialize()`. The function has two parameters. The first is optional and specifies bootstrap options. The second parameter is for a callback function that gets called after the initial bootstrap operation is complete.
+In your JavaScript code (either in your HTML page or in a separate JavaScript file), you first need to initalize the add-in. To do this, you call `tableau.addin.initializeAsync()`. The function has two parameters. The first is optional and specifies bootstrap options. The second parameter is for a callback function that gets called after the initial bootstrap operation is complete.
 
 **Syntax:**
 
@@ -156,8 +158,10 @@ In your JavaScript code (either in your HTML page or in a separate JavaScript fi
 
 In the following example for the Data-Table add-in, the callback function creates a dashboard object, and uses that to create a worksheet object that is then used to populate a selection menu (defined in the HTML web page for the add-in) with the names of the available worksheets.
 
-    tableau.frelard.initialize(null, function() {
-      console.log("Data demo Frelard plugin is initialized");
+      tableau.addin.initializeAsync();  
+      // need new sample to match current API 
+      // old - tableau.frelard.initialize(null, function() {
+      // old - console.log("Data demo Frelard plugin is initialized");
 
       var dashboard = tableau.frelard.dashboardContent.getDashboard();
       var worksheets = dashboard.getWorksheets();
