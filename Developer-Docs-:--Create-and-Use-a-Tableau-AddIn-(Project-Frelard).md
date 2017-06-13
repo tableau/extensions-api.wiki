@@ -66,7 +66,9 @@ The manifest file (`ADDIN-NAME.tflx`) is an XML file that describes the add-in a
 2.  To make the add-in available in Tableau, you need to place the manifest file in an `Addins` folder in the `My Tableau Repository (Beta)` folder (for example, `c:\User\Name\Documents\My Tableau Repository (Beta)\Addins`). The add-in will appear on a dashboard sheet, under **Add-Ins**.  For information about what goes in the manifest, see [Elements of the manifest file](#elements-of-the-manifest-file).
 
 <br>
-    ![](https://github.com/tableau/ProjectFrelard/blob/master/assets/frelard_addins1.png)
+
+![](https://github.com/tableau/ProjectFrelard/blob/master/assets/frelard_addins1.png)  
+
 
 
 #### Elements of the manifest file
