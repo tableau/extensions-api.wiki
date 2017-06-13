@@ -1,0 +1,187 @@
+Project Frelard allows developers to create add-ins which extend the functionality of Tableau.
+
+Project Frelard provides a framework and a rich set of JavaScript APIs to support different types of add-ins. For example, a dashboard add-in extends the Tableau dashboard by enabling an embedded iframe within the dashboard that you can use to host your web app. After the add-in is initialized and registered, your web app has access and secure two-way communication with the dashboard objects.
+
+An add-in, or extension, consists of a manifest file and a web page that uses a Tableau-provided JavaScript library. The Frelard add-ins are supported on Tableau Desktop and Tableau Server.
+
+In this section
+
+-   [Download and install Tableau Desktop (for Frelard)](#download-and-install-tableau-desktop-for-frelard)
+-   [Create an Add-in](#create-an-add-in)
+    -   [Create a manifest file](#create-a-manifest-file)
+    -   [Create your web app](#create-your-web-app)
+    -   [Initialize the add-in and call Frelard API functions](#initialize-the-add-in-and-call-frelard-api-functions)
+-   Overview of the Frelard Add-in model
+-   Frelard API Reference
+-   [Debugging a Frelard add-in](#debugging-the-frelard-add-in)
+
+Download and install Tableau Desktop (for Frelard)
+--------------------------------------------------
+
+The version of Tableau that supports Frelard is only available from from this site. You need to download and install this version of Tableau Desktop (*See Downloads*)
+
+Create an Add-in
+----------------
+
+To create a Frelard add-in (or extension) you need the following components.
+
+-   A manifest file that identifies and describes the add-in.
+-   A web page that uses a Tableau-provided Frelard JavaScript library. The web page provides controls that interact with Tableau objects and data in the dashboard.
+-   The Tableau-provided (Frelard) JavaScript library.
+-   Additional JavaScript and HTML and CSS files as needed for your web app.
+
+### Create a manifest file
+
+The manifest file (`ADDIN-NAME.tflx`) is an XML file that describes the add-in and provides information to register the extension with Tableau. When they are installed, the registered add-ins appear in the **Add-in** pane of the dashboard.
+
+1.  Create a manifest file for your add-in. Name the manifest file for your add-in (for example, `data-table` and save it with the file name extension `.tflx`. The manifest file is an XML file that contains the following elements. For a description of the contents of this file, see [Elements of the manifest file](#elements-of-the-manifest-file).
+
+        <?xml version="1.0" encoding="utf-8"?> 
+        <manifest manifest-version="0.1" xmlns="http://wwww.tableau.com/xml/addin_manifest">
+         <tableau-addin id="com.tableau.addin" addin-version="0.1.0">
+         <default-locale>en_US</default-locale>
+         <name resource-id="name"/>
+         <description>Addin Description</description>
+         <addin-type>
+           <dashboard-addin/>
+         </addin-type>
+         <author name="USERNAME" email="USER@example.com" organization="My Company" website="www.example.com"/>
+         <min-api-version>1.1</min-api-version>
+         <source-location>
+           <url>SERVER:PORT</url> 
+         </source-location>
+         <icon>Base64-Encoded ICON</icon>
+         </tableau-addin>
+         <resources>
+           <resource id="name">
+             <text locale="en_US">name in English</text>
+             <text locale="fr_BE">name in French</text>
+             <text locale="de_DE">name in German</text>
+           </resource>
+         </resources>
+        </manifest>
+
+1.  To make the add-in avaliable in Tableau, you need to place the manifest file in an `Addins` folder under your `My Tableau Repository (Beta)` folder. `PATH\Documents\My Tableau Repository (Beta)\Addins` See [Elements of the manifest file](#elements-of-the-manifest-file) for more information.
+    ![](https://prerelease.tableau.com/public/493/Frelard_addins.png)
+
+#### Elements of the manifest file
+
+<table>
+<colgroup>
+<col width="30%" />
+<col width="70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name of element</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>manifest</code></td>
+<td>The root element that contains the manifest options.</td>
+</tr>
+<tr class="even">
+<td><code>tableau-addin</code></td>
+<td>The root element that contains the options for the add-in. The <code>tableau-addin</code> includes the <code>id</code> attribute, which follows the reverse domain name pattern (<code>com.tableau.addin</code>), and add-in version number attribute. These attributes are required.</td>
+</tr>
+<tr class="odd">
+<td><code>default-locale</code></td>
+<td>Specifies the default local to use for localized text.</td>
+</tr>
+<tr class="even">
+<td><code>name</code></td>
+<td>The name of the add-in as it appears in the under <strong>Add-Ins</strong> on a dashboard sheet. To provide localized text, specify the name of the resource-id and provide the text strings in the resources element of the manifest (see the manifest example). You can provide localized strings for name and description.</td>
+</tr>
+<tr class="odd">
+<td><code>description</code></td>
+<td>A short description of the add-in. <em>TBD where does this appear?</em></td>
+</tr>
+<tr class="even">
+<td><code>addin-type</code></td>
+<td>Specifies the type of addin. Currently, the only type supported is <code>dashboard-addin</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>author</code></td>
+<td>Specifies metadata about the author of the add-in, including <code>name</code>, <code>email</code> address, <code>organization</code>, and <code>website</code>. The <code>name</code> attribute is required.</td>
+</tr>
+<tr class="even">
+<td><code>source-location</code></td>
+<td>Contains the <code>url</code> of the server that hosts the web page you create that interacts with Tableau.</td>
+</tr>
+<tr class="odd">
+<td><code>url</code></td>
+<td>Specifies the name and port (optional) of the server, for example, <code>&lt;url&gt;localhost:8080&lt;/url&gt;</code>.</td>
+</tr>
+<tr class="even">
+<td><code>icon</code></td>
+<td>If specified, the icon is what appears under <strong>Add-Ins</strong> on a dashboard sheet. The icon must be a 64x64 pixel PNG file that is Base64 encoded. If you need an encoder, see <a href="https://www.base64-image.de/" class="uri">https://www.base64-image.de/</a></td>
+</tr>
+<tr class="odd">
+<td><code>resources</code></td>
+<td>Specifies the resources that can be localized.</td>
+</tr>
+</tbody>
+</table>
+
+### Create your web app
+
+The web app you create controls and interacts with the Tableau dashboard objects. The web app consists of one or more HTML files (one is the minimum). You host this web app on a web server (the server specified in the manifest file).
+
+#### Download the Frelard JavaScript library
+
+1.  Download the JavaScript library from the Downloads page (`FrelardApi.js`).
+2.  Save the file so that it is available on your web server.
+
+#### Create the host HTML page
+
+Your web app must include an HTML page. This page should link to the Frelard JavaScript library and to any other JavaScript, CSS, or HTML resources your app requires.
+
+1.  In the HTML page, add a link to the Frelard JavaScript library (`FrelardApi.js`).
+2.  Add links to additional JavaScript files and code that you need. You could add the JavaScript code to initialize and call Frelard functions directly in the HTML page. However, in most cases you want to keep this code in a separate file.
+3.  Save the HTML file and any JavaScript files on the web server. Start the web service to verify you have the web page configured. The URL of the server must match the `SERVER` in the manifest file for the add-in. If you are using your localhost for development work, you might want to set up a lightweight web server, for example, you could use Python and SimpleHTTPServer module:
+
+        python -m SimpleHTTPServer [PORT]
+
+#### Initialize the add-in and call Frelard API functions
+
+In your JavaScript code (either in your HTML page or in a separate JavaScript file), you first need to initalize the add-in. To do this, you call `tableau.frelard.initialize()`. The function has two parameters. The first is optional and specifies bootstrap options. The second parameter is for a callback function that gets called after the initial bootstrap operation is complete.
+
+**Syntax:**
+
+`tableau.frelard.initialize(options, initializedCallback )`
+
+**Example**
+
+In the following example for the Data-Table add-in, the callback function creates a dashboard object, and uses that to create a worksheet object that is then used to populate a selection menu (defined in the HTML web page for the add-in) with the names of the available worksheets.
+
+    tableau.frelard.initialize(null, function() {
+      console.log("Data demo Frelard plugin is initialized");
+
+      var dashboard = tableau.frelard.dashboardContent.getDashboard();
+      var worksheets = dashboard.getWorksheets();
+      
+      $('#select-sheet').empty();
+      for (var ws of worksheets) {
+        $('#select-sheet').append($('<option>', {
+            value: ws.getName(),
+            text: ws.getName()
+        }));
+      }
+
+------------------------------------------------------------------------
+
+---------- *TBD* ------------
+
+Step 5. Include a sample project they can use as scaffolding
+
+### Overview and Reference
+
+6. Section about the app model and how the js library bootstraps things
+
+7. List of the API functions in Frelard (this will evolve regularly) *TBD GitHub link?*
+
+### Debugging the Frelard add-in
+
+TBD about using Chrome for debugging.
