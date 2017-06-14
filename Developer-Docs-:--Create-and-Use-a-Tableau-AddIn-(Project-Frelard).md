@@ -37,7 +37,7 @@ To create a Frelard add-in (or extension) you need the following components.
 The manifest file (`ADDIN-NAME.tflx`) is an XML file that describes the add-in and provides information to register the extension with Tableau. When they are installed, the registered add-ins appear in the **Add-in** pane of the dashboard.
 
 1.  Create a manifest file for your add-in.  
-Name the manifest file for your add-in (for example, `data-table` and save it with the file name extension `.tflx`. The manifest file is an XML file that contains the following elements. For a description of the contents of this file, see [Elements of the manifest file](#elements-of-the-manifest-file). An XSD is available for validation on the pre-release website [here] (https://prerelease.tableau.com/project/version/item.html?cap=52e2710a0793434d82142736c7ab3029&arttypeid={0DD668AE-472C-4E70-B465-35F7AE0DEB6D}&artid={939493D2-8000-4192-857A-67624CBCC35A}).
+Name the manifest file for your add-in (for example, `data-table` and save it with the file name extension `.tflx`. The manifest file is an XML file that contains the following elements. For a description of the contents of this file, see [Elements of the manifest file](#elements-of-the-manifest-file). An XSD is available for validation on the pre-release website [here](https://prerelease.tableau.com/project/version/item.html?cap=52e2710a0793434d82142736c7ab3029&arttypeid={0DD668AE-472C-4E70-B465-35F7AE0DEB6D}&artid={939493D2-8000-4192-857A-67624CBCC35A}).
 
         <?xml version="1.0" encoding="utf-8"?> 
         <manifest manifest-version="0.1" xmlns="http://wwww.tableau.com/xml/addin_manifest">
