@@ -1,0 +1,2 @@
+# Frelard Manifest
+The manifest (.flx file) contains the meta data for the Add In and is used for registration of the Add In. For more details about the fields that are in the manifest and creation of a manifest file, please refer to the documentation on [Create And Use a Tableau AddIn](https://github.com/tableau/ProjectFrelard/wiki/Developer-Docs-:--Create-and-Use-a-Tableau-AddIn-(Project-Frelard)#create-a-manifest-file)
