@@ -14,7 +14,7 @@ An add-in, or extension, consists of a manifest file and a web page that uses a 
     -   [Create your web app](#create-your-web-app)
     -   [Initialize the add-in and call Frelard API functions](#initialize-the-add-in-and-call-frelard-api-functions)
 -   Overview of the Frelard Add-in model
--   Frelard API Reference
+-   [Tableau-AddIn (Frelard) JavaScript API Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference)
 -   [Debugging a Frelard add-in](#debugging-the-frelard-add-in)
 
 Download and install Tableau Desktop (for Frelard)
@@ -41,27 +41,27 @@ Name the manifest file for your add-in (for example, `data-table` and save it wi
 
         <?xml version="1.0" encoding="utf-8"?> 
         <manifest manifest-version="0.1" xmlns="http://wwww.tableau.com/xml/addin_manifest">
-         <tableau-addin id="com.tableau.addin" addin-version="0.1.0">
-         <default-locale>en_US</default-locale>
-         <name resource-id="name"/>
-         <description>Addin Description</description>
-         <addin-type>
-           <dashboard-addin/>
-         </addin-type>
-         <author name="USERNAME" email="USER@example.com" organization="My Company" website="www.example.com"/>
-         <min-api-version>1.1</min-api-version>
-         <source-location>
-           <url>SERVER:PORT</url> 
-         </source-location>
-         <icon>Base64-Encoded ICON</icon>
-         </tableau-addin>
-         <resources>
-           <resource id="name">
-             <text locale="en_US">name in English</text>
-             <text locale="fr_BE">name in French</text>
-             <text locale="de_DE">name in German</text>
-           </resource>
-         </resources>
+          <tableau-addin id="com.tableau.addin" addin-version="0.1.0">
+            <default-locale>en_US</default-locale>
+            <name resource-id="name"/>
+            <description>Addin Description</description>
+            <addin-type>
+              <dashboard-addin/>
+            </addin-type>
+            <author name="USERNAME" email="USER@example.com" organization="My Company" website="www.example.com"/>
+            <min-api-version>1.1</min-api-version>
+            <source-location>
+              <url>SERVER:PORT</url> 
+            </source-location>
+            <icon>Base64-Encoded ICON</icon>
+          </tableau-addin>
+          <resources>
+            <resource id="name">
+              <text locale="en_US">name in English</text>
+              <text locale="fr_BE">name in French</text>
+              <text locale="de_DE">name in German</text>
+            </resource>
+          </resources>
         </manifest>
 
 2.  To make the add-in available in Tableau, you need to place the manifest file in an `Addins` folder in the `My Tableau Repository (Beta)` folder (for example, `c:\User\Name\Documents\My Tableau Repository (Beta)\Addins`). The add-in will appear on a dashboard sheet, under **Add-Ins**.  For information about what goes in the manifest, see [Elements of the manifest file](#elements-of-the-manifest-file).
@@ -148,7 +148,7 @@ Your web app must include an HTML page. This page should link to the Frelard Jav
 
 1.  In the HTML page, add a link to the Frelard JavaScript library (`tableau-addin-0.0.1.js`).
 2.  Add links to additional JavaScript files and code that you need. You could add the JavaScript code to initialize and call Frelard functions directly in the HTML page. However, in most cases you want to keep this code in a separate file.
-3.  Save the HTML file and any JavaScript files on the web server. Start the web service to verify you have the web page configured. The URL of the server must match the `SERVER` in the manifest file for the add-in. If you are using your localhost for development work, you might want to set up a lightweight web server, for example, you could use Python and SimpleHTTPServer module:
+3.  Save the HTML file and any JavaScript files on the web server. Start the web service to verify you have the web page configured. The URL of the server must match the `SERVER` in the manifest file for the add-in. Be sure to include the `http://` or `https` in the URL. If you are using your `localhost` for development work, you might want to set up a lightweight web server, for example, you could use Python and SimpleHTTPServer module:
 
         python -m SimpleHTTPServer [PORT]
 
@@ -188,7 +188,7 @@ Step 5. Include a sample project to use as scaffolding
 
 6. Section about the app model and how the js library bootstraps things
 
-7. List of the API functions in Frelard (this will evolve regularly) *link to ref page*
+7. List of the API functions in Frelard (this will evolve regularly) See [Tableau-AddIn-JavaScript-API-Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference)
 
 
 
