@@ -28,15 +28,16 @@ Create an Add-in
 To create a Frelard add-in (or extension) you need the following components.
 
 -   A manifest file that identifies and describes the add-in.
+-   The Tableau-provided (Frelard) JavaScript library (`tableau-addin-N.N.N.js`)
 -   A web page that uses a Tableau-provided Frelard JavaScript library. The web page provides controls that interact with Tableau objects and data in the dashboard.
--   The Tableau-provided (Frelard) JavaScript library.
 -   Additional JavaScript and HTML and CSS files as needed for your web app.
 
 ### Create a manifest file
 
 The manifest file (`ADDIN-NAME.tflx`) is an XML file that describes the add-in and provides information to register the extension with Tableau. When they are installed, the registered add-ins appear in the **Add-in** pane of the dashboard.
 
-1.  Create a manifest file for your add-in. Name the manifest file for your add-in (for example, `data-table` and save it with the file name extension `.tflx`. The manifest file is an XML file that contains the following elements. For a description of the contents of this file, see [Elements of the manifest file](#elements-of-the-manifest-file).
+1.  Create a manifest file for your add-in.  
+Name the manifest file for your add-in (for example, `data-table` and save it with the file name extension `.tflx`. The manifest file is an XML file that contains the following elements. For a description of the contents of this file, see [Elements of the manifest file](#elements-of-the-manifest-file).
 
         <?xml version="1.0" encoding="utf-8"?> 
         <manifest manifest-version="0.1" xmlns="http://wwww.tableau.com/xml/addin_manifest">
@@ -103,11 +104,11 @@ The manifest file (`ADDIN-NAME.tflx`) is an XML file that describes the add-in a
 </tr>
 <tr class="odd">
 <td><code>description</code></td>
-<td>A short description of the add-in. <em>TBD where does this appear?</em></td>
+<td>A short description of the add-in.</td>
 </tr>
 <tr class="even">
 <td><code>addin-type</code></td>
-<td>Specifies the type of addin. Currently, the only type supported is <code>dashboard-addin</code>.</td>
+<td>Specifies the type of add-in. Currently, the only type supported is <code>dashboard-addin</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>author</code></td>
@@ -119,7 +120,7 @@ The manifest file (`ADDIN-NAME.tflx`) is an XML file that describes the add-in a
 </tr>
 <tr class="odd">
 <td><code>url</code></td>
-<td>Specifies the name and port (optional) of the server, for example, <code>&lt;url&gt;localhost:8080&lt;/url&gt;</code>.</td>
+<td>Specifies the name and port (optional) of the server, for example, <code>&lt;url&gt;http://localhost:8080&lt;/url&gt;</code>.</td>
 </tr>
 <tr class="even">
 <td><code>icon</code></td>
@@ -138,14 +139,14 @@ The web app you create controls and interacts with the Tableau dashboard objects
 
 #### Download the Frelard JavaScript library
 
-1.  Download the JavaScript library from the Downloads page (`FrelardApi.js`).
+1.  Download the JavaScript library from the Downloads page (`tableau-addin-0.0.1.js`).
 2.  Save the file so that it is available on your web server.
 
 #### Create the host HTML page
 
 Your web app must include an HTML page. This page should link to the Frelard JavaScript library and to any other JavaScript, CSS, or HTML resources your app requires.
 
-1.  In the HTML page, add a link to the Frelard JavaScript library (`FrelardApi.js`).
+1.  In the HTML page, add a link to the Frelard JavaScript library (`tableau-addin-0.0.1.js`).
 2.  Add links to additional JavaScript files and code that you need. You could add the JavaScript code to initialize and call Frelard functions directly in the HTML page. However, in most cases you want to keep this code in a separate file.
 3.  Save the HTML file and any JavaScript files on the web server. Start the web service to verify you have the web page configured. The URL of the server must match the `SERVER` in the manifest file for the add-in. If you are using your localhost for development work, you might want to set up a lightweight web server, for example, you could use Python and SimpleHTTPServer module:
 
@@ -188,6 +189,8 @@ Step 5. Include a sample project to use as scaffolding
 6. Section about the app model and how the js library bootstraps things
 
 7. List of the API functions in Frelard (this will evolve regularly) *link to ref page*
+
+
 
 ### Debugging the Frelard add-in
 
