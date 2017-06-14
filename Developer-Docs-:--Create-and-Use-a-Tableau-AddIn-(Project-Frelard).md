@@ -96,7 +96,7 @@ Name the manifest file for your add-in (for example, `data-table` and save it wi
 </tr>
 <tr class="odd">
 <td><code>default-locale</code></td>
-<td>Specifies the default local to use for localized text.</td>
+<td>Specifies the default local to use for localized text. Here both the locale format (en_US) and language code (en) are accepted. The locales here gets converted to one of the supported languages in Desktop UI. If the language is unsupported or invalid, English is set as default </td>
 </tr>
 <tr class="even">
 <td><code>name</code></td>
