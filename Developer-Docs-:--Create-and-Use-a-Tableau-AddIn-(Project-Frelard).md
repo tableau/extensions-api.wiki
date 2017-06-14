@@ -130,6 +130,10 @@ Name the manifest file for your add-in (for example, `data-table` and save it wi
 <td><code>resources</code></td>
 <td>Specifies the resources that can be localized.</td>
 </tr>
+<tr class="even">
+<td><code>min-api-version</code></td>
+<td>Specifies the minimum API version required to run the Add In. This field is not yet used in this alpha version. Versioning support is still in progress</td>
+</tr>
 </tbody>
 </table>
 
