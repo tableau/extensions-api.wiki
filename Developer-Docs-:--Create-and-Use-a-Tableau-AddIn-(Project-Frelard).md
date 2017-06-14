@@ -90,9 +90,17 @@ Name the manifest file for your add-in (for example, `data-table` and save it wi
 <td><code>manifest</code></td>
 <td>The root element that contains the manifest options.</td>
 </tr>
-<tr class="even">
+<tr class="event">
+<td><code>manifest-version</code></td>
+<td>The version of the manifest. Currently supported version is 0.1. </td>
+</tr>
+<tr class="odd">
 <td><code>tableau-addin</code></td>
 <td>The root element that contains the options for the add-in. The <code>tableau-addin</code> includes the <code>id</code> attribute, which follows the reverse domain name pattern (<code>com.tableau.addin</code>), and add-in version number attribute. These attributes are required.</td>
+</tr>
+<tr class="even">
+<td><code>addin-version</code></td>
+<td>The user defined version of the add-in. i.e. MyAddIn-1.0</td>
 </tr>
 <tr class="odd">
 <td><code>default-locale</code></td>
