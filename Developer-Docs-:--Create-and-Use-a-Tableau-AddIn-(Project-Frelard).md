@@ -199,4 +199,4 @@ For more information about how you can use Project Frelard, see the [React Examp
 
 For a list of the API functions in Frelard (this will evolve regularly), see [Tableau-AddIn-JavaScript-API-Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference)
 
-For information about debugging your add-in, see [Chrome Debugging](https://github.com/tableau/ProjectFrelard#chrome-debugging) under Known Issues.
+For information about debugging your add-in, see [Debugging Your Add-In](https://github.com/tableau/ProjectFrelard/wiki/Debugging-Your-Add-In).
