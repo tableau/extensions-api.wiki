@@ -13,9 +13,8 @@ An add-in, or extension, consists of a manifest file and a web page that uses a 
     -   [Create a manifest file](#create-a-manifest-file)
     -   [Create your web app](#create-your-web-app)
     -   [Initialize the add-in and call Frelard API functions](#initialize-the-add-in-and-call-frelard-api-functions)
--   Overview of the Frelard Add-in model
 -   [Tableau-AddIn (Frelard) JavaScript API Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference)
--   [Debugging a Frelard add-in](#debugging-the-frelard-add-in)
+-   [What's next?](#whats-next) 
 
 Download and install Tableau Desktop (for Frelard)
 --------------------------------------------------
@@ -160,7 +159,7 @@ Your web app must include an HTML page. This page should link to the Frelard Jav
 
 1.  In the HTML page, add a link to the Frelard JavaScript library (`tableau-addin-0.0.1.js`).
 2.  Add links to additional JavaScript files and code that you need. You could add the JavaScript code to initialize and call Frelard functions directly in the HTML page. However, in most cases you want to keep this code in a separate file.
-3.  Save the HTML file and any JavaScript files on the web server. Start the web service to verify you have the web page configured. The URL of the server must match the `SERVER` in the manifest file for the add-in. Be sure to include the `http://` or `https` in the URL. If you are using your `localhost` for development work, you might want to set up a lightweight web server, for example, you could use Python and SimpleHTTPServer module:
+3.  Save the HTML file and any JavaScript files on the web server. Start the web service to verify you have the web page configured. The URL of the server must match the `SERVER` in the manifest file for the add-in. Be sure to include the `http://` or `https` in the URL. If you are using your `localhost` for development work, you might want to set up a lightweight web server, for example, you could use Python 2.7 and the SimpleHTTPServer module:
 
         python -m SimpleHTTPServer [PORT]
 
@@ -174,36 +173,30 @@ In your JavaScript code (either in your HTML page or in a separate JavaScript fi
 
 **Example**
 
-In the following example for the Data-Table add-in, the initialization function instantiates a dashboard add-in. The add-in gets a dashboard object, which is then used to create a worksheets object. The worksheets populate a selection menu (defined in the HTML web page for the add-in) with the names of the available worksheets.
+In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/ProjectFrelard/tree/master/Examples/HelloFrelard) example, the initialization function instantiates a dashboard add-in. The `then` method calls two callback functions to handle successful initialization or failure. In case of success, the example gets the dashboard object from the add-in, and then calls getName() to display the name of the dashboard sheet in the hosting web page. In case of an error, the error message is displayed.
 
-      tableau.addin.initializeAsync();  
-      // need to update sample to current API 
+    // ... 
 
-      var dashboard = tableau.addin.dashboardContent.getDashboard();
-      var worksheets = dashboard.getWorksheets();
-      
-      $('#select-sheet').empty();
-      for (var ws of worksheets) {
-        $('#select-sheet').append($('<option>', {
-            value: ws.getName(),
-            text: ws.getName()
-        }));
-      }
+    tableau.addIn.initializeAsync().then(function() {
+
+      // Initialization succeeded! Get the dashboard's name
+      var dashboard = tableau.addIn.dashboardContent.getDashboard(); 
+
+      // Display the results in the UI
+      $("#resultBox").html("I'm running in a dashboard named <strong>" + dashboard.getName() + "</strong>");
+    }, function(err) {
+
+      // something went wrong in initialization
+      $("#resultBox").html("Error while Initializing: " + err.toString());
+    }); 
+    //  ...  
 
 ------------------------------------------------------------------------
+  
+### What's next?
 
----------- *TBD* ------------
+For more information about how you can use Project Frelard, see the [React Example](https://github.com/tableau/ProjectFrelard/tree/master/Examples/ReactJs) add-ins.   
 
-Step 5. Include a sample project to use as scaffolding
+For a list of the API functions in Frelard (this will evolve regularly), see [Tableau-AddIn-JavaScript-API-Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference)
 
-### Overview and Reference
-
-6. Section about the app model and how the js library bootstraps things
-
-7. List of the API functions in Frelard (this will evolve regularly) See [Tableau-AddIn-JavaScript-API-Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference)
-
-
-
-### Debugging the Frelard add-in
-
-TBD about using Chrome for debugging.
+For information about debugging your add-in, see [Chrome Debugging](https://github.com/tableau/ProjectFrelard#chrome-debugging) under Known Issues.
