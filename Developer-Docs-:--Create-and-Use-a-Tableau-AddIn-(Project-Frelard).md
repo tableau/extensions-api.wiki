@@ -150,15 +150,54 @@ The web app you create controls and interacts with the Tableau dashboard objects
 
 #### Download the Frelard JavaScript library
 
-1.  Download the JavaScript library from the Downloads page (`tableau-addin-0.0.1.js`).
-2.  Save the file so that it is available on your web server.
+1.  Download the JavaScript library (`tableau-addin-0.0.1.js`).  If you clone or download the ProjectFrelard repository, you can find the library in the examples folder (`ProjectFrelard/Examples/ReactJs/src/addin/` or `ProjectFrelard/Examples/HelloFrelard/`).
+2.  Save the file so that it is available and can be referenced on the hosting HTML page on your web server.
 
 #### Create the host HTML page
 
 Your web app must include an HTML page. This page should link to the Frelard JavaScript library and to any other JavaScript, CSS, or HTML resources your app requires.
 
 1.  In the HTML page, add a link to the Frelard JavaScript library (`tableau-addin-0.0.1.js`).
+    
+       <!-- Frelard AddIn Library  -->
+        <script src="./tableau-addin-0.0.1.js"></script>
+
 2.  Add links to additional JavaScript files and code that you need. You could add the JavaScript code to initialize and call Frelard functions directly in the HTML page. However, in most cases you want to keep this code in a separate file.
+The following is the `index.hml` from the HelloFrelard example.
+       ``` 
+       <!DOCTYPE html>
+       <html>
+         <head>
+           <meta charset="utf-8">
+           <meta http-equiv="X-UA-Compatible" content="IE=edge">
+           <meta name="viewport" content="width=device-width, initial-scale=1">
+           `<title>Hello Frelard</title>`
+
+           <!-- jQuery -->
+           <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+
+           <!-- Bootstrap -->
+           <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" >
+           <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" ></script>
+
+           <!-- Frelard AddIn Library  -->
+           <script src="./tableau-addin-0.0.1.js"></script>
+
+           <!-- Our add-in's code -->
+           <script src="./hello-frelard.js"></script>
+           </head>
+           <body>
+             <div class="container">
+               <div>
+                 <h1>Hello Frelard</h1>
+                 <p id="resultBox" class="lead">Not Initialized</p>
+                 <button id="initializeButton" class="btn btn-primary">Initialize AddIn Api</button>
+               </div>
+             </div>
+           </body>
+       </html>
+       ```
+
 3.  Save the HTML file and any JavaScript files on the web server. Start the web service to verify you have the web page configured. The URL of the server must match the `SERVER` in the manifest file for the add-in. Be sure to include the `http://` or `https` in the URL. If you are using your `localhost` for development work, you might want to set up a lightweight web server, for example, you could use Python 2.7 and the SimpleHTTPServer module:
 
         python -m SimpleHTTPServer [PORT]
