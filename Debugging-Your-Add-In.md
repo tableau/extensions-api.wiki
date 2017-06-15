@@ -27,7 +27,9 @@ It can be difficult to hit breakpoints which occur during the loading of your pa
 * Back in Tableau, click the add-in zone to load your page.
 * The debugger will pause each time the first statement of a script runs allowing you to debug the startup process
 
+![Startup Debugging](http://g.recordit.co/foucUWBiUJ.gif)
+
 ## Known Issues
 #### Refreshed Page Fails
-Unfortunately due to a bug with our embedded browser, refreshing a loaded page doesn't properly setup the communication between Tableau and the add-in. This means that trigger a page reload will cause your add-in to stop working.
+Unfortunately due to a bug with our embedded browser, refreshing a loaded page doesn't properly setup the communication between Tableau and the add-in. This means that trigger a page reload will cause your add-in to stop working. It's important to note that the 'Reload' menu option actually tears down and recreates the Browser control which means you'll need to establish a new debugging sessions whenever you click that.
 
