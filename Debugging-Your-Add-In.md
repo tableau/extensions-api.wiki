@@ -17,3 +17,17 @@ In order to actually do any debugging, you'll need to use a Chromium-based brows
 Once you have all the setup steps completed, simply go to [http://localhost:8696](http://localhost:8696) which will bring up the page selector UI. Pick the add-in you want to debug from this page and debug just like normal.
 
 ![Remote Debugging](http://g.recordit.co/UsWdJEnOiR.gif)
+
+### Debugging Loading / Initialization Issues
+It can be difficult to hit breakpoints which occur during the loading of your page due to the remote debugging process. To help with this, we've included a menu option which causes your add-in to load until you trigger it to.
+* In the Debug Options dropdown menu, select Pause Before Loading
+* Reload your add-in
+* In Chromium, go to the debugging homepage ([http://localhost:8696](http://localhost:8696)). Click the fist item listed (it will be completely blank but still visible) to attach to the browser instance.
+* On the Sources tab, Find 'Event Listener Breakpoints' and enabled the 'Script' > 'Script First Statement' breakpoint.
+* Back in Tableau, click the add-in zone to load your page.
+* The debugger will pause each time the first statement of a script runs allowing you to debug the startup process
+
+## Known Issues
+#### Refreshed Page Fails
+Unfortunately due to a bug with our embedded browser, refreshing a loaded page doesn't properly setup the communication between Tableau and the add-in. This means that trigger a page reload will cause your add-in to stop working.
+
