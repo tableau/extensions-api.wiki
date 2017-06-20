@@ -1,4 +1,6 @@
-The AddIn manifest (a .tflx file) contains metadata for the add-in and is used for registration. For more details about creating a manifest or its fields, please refer to the documentation on [Create a Tableau Add-In](https://github.com/tableau/ProjectFrelard/wiki/Create-a-Tableau-Add-In-(Project-Frelard)#create-a-manifest-file)
+The AddIn manifest (a .tflx file) contains metadata for the add-in and is used for registration.  
+For details about a manifest or its fields, see the [Sample Manifest File](#sample-manifest-file) and [Elements of the Manifest File](#elements-of-the-manifest-file).  
+For documentation about creating a manifest file, see [Create a Tableau Add-In](https://github.com/tableau/ProjectFrelard/wiki/Create-a-Tableau-Add-In-(Project-Frelard)#create-a-manifest-file).
 
 ## XSD Validation
 The manifest is an XML based file. We have provided an XSD that can be used to validate the user defined XML. The XSD is available [here](https://prerelease.tableau.com/project/version/item.html?cap=52e2710a0793434d82142736c7ab3029&arttypeid={0DD668AE-472C-4E70-B465-35F7AE0DEB6D}&artid={939493D2-8000-4192-857A-67624CBCC35A}). It is highly recommended that the manifest XML is validated before use. 
