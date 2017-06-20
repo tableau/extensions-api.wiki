@@ -19,7 +19,7 @@ An add-in, or extension, consists of a manifest file and a web page that uses a 
 Download and install Tableau Desktop (for Frelard)
 --------------------------------------------------
 
-The version of Tableau that supports Frelard is only available from from this site. You need to download and install this version of Tableau Desktop (*See Downloads*)
+The version of Tableau that supports Frelard is only available from from the **Project Frelard Pre-alpha SDK** on [https://prerelease.tableau.com](https://prerelease.tableau.com). You need to download and install this version of Tableau Desktop (You can find the **Frelard Software Downloads** under **Resources** on the [Project Frelard Pre-alpha SDK](https://prerelease.tableau.com) site.)
 
 Create an Add-in
 ----------------
@@ -30,6 +30,7 @@ To create a Frelard add-in (or extension) you need the following components.
 -   The Tableau-provided (Frelard) JavaScript library (`tableau-addin-N.N.N.js`)
 -   A web page that uses a Tableau-provided Frelard JavaScript library. The web page provides controls that interact with Tableau objects and data in the dashboard.
 -   Additional JavaScript and HTML and CSS files as needed for your web app.
+-   A web server to host your web app. 
 
 ### Create a manifest file
 
@@ -77,7 +78,7 @@ The web app you create controls and interacts with the Tableau dashboard objects
 
 #### Download the Frelard JavaScript library
 
-1.  Download the JavaScript library (`tableau-addin-0.0.1.js`).  If you clone or download the ProjectFrelard repository, you can find the library in the examples folder (`ProjectFrelard/Examples/ReactJs/src/addin/` or `ProjectFrelard/Examples/HelloFrelard/`).
+1.  Download the JavaScript library (`tableau-addin-0.0.1.js`).  If you clone or download the ProjectFrelard repository, you can find the library in the examples folder (`ProjectFrelard/Examples/ReactJs/src/addin/` or `ProjectFrelard/Examples/HelloFrelard/`). The Frelard JavaScript library is also available from from the **Project Frelard Pre-alpha SDK** on [https://prerelease.tableau.com](https://prerelease.tableau.com). 
 2.  Save the file so that it is available and can be referenced on the hosting HTML page on your web server.
 
 #### Create the host HTML page
@@ -161,7 +162,7 @@ In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/P
   
 ### What's next?
 
-For more information about how you can use Project Frelard, see the [React Example](https://github.com/tableau/ProjectFrelard/tree/master/Examples/ReactJs) add-ins.   
+For more information about how you can use Project Frelard, see the [React Example](https://github.com/tableau/ProjectFrelard/tree/master/Examples/ReactJs) add-ins or the [HelloFrelard add-in](https://github.com/tableau/ProjectFrelard/tree/master/Examples/HelloFrelard) example.   
 
 For a list of the API functions in Frelard (this will evolve regularly), see [Tableau-AddIn-JavaScript-API-Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference)
 
