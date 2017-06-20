@@ -3,7 +3,7 @@ When a Tableau Add-In is installed, it appears on the dashboard sheet, under **A
 1. In a Tableau workbook, create a new dashboard or open an existing dashboard.  
 2. Under **Add-Ins**,  select the add-in and drag it on to the dashboard. 
 3. Configure the add-in, using the available controls.   
-   The settings for the add-in are saved when you save the workbook. 
+   The settings for the add-in are saved when you save the workbook. You can add multiple instances of an add-in to a dashboard or to multiple dashboards within a workbook. The settings for each instance are saved separately. 
 
 
 ![](https://github.com/tableau/ProjectFrelard/blob/master/assets/Frelard_addin3.gif)
