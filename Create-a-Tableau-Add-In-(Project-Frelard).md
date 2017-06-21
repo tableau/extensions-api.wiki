@@ -19,7 +19,9 @@ An add-in, or extension, consists of a manifest file and a web page that uses a 
 Download and install Tableau Desktop (for Frelard)
 --------------------------------------------------
 
-The version of Tableau that supports Frelard is only available from from the **Project Frelard Pre-alpha SDK** on [https://prerelease.tableau.com](https://prerelease.tableau.com). You need to download and install this version of Tableau Desktop (You can find the **Frelard Software Downloads** under **Resources** on the [Project Frelard Pre-alpha SDK](https://prerelease.tableau.com) site.)
+The version of Tableau that supports Frelard is only available from from the **Project Frelard Pre-alpha SDK** on [https://prerelease.tableau.com](https://prerelease.tableau.com). 
+- Download and install the Frelard version of Tableau Desktop from the [Project Frelard Pre-alpha SDK](https://prerelease.tableau.com) site).   
+  You can find the **Frelard Software Downloads** under **Resources**.
 
 Create an Add-in
 ----------------
