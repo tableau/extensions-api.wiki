@@ -20,8 +20,7 @@ Download and install Tableau Desktop (for Frelard)
 --------------------------------------------------
 
 The version of Tableau that supports Frelard is only available from from the **Project Frelard Pre-alpha SDK** on [https://prerelease.tableau.com](https://prerelease.tableau.com). 
-- Download and install the Frelard version of Tableau Desktop from the [Project Frelard Pre-alpha SDK](https://prerelease.tableau.com) site).   
-  You can find the **Frelard Software Downloads** under **Resources**.
+- Download and install the Frelard version of Tableau Desktop from the [Project Frelard Pre-alpha SDK](https://prerelease.tableau.com) site). Under **Resources**, click **Frelard Software Downloads**. You can also download the Frelard JavaScript library from this page. 
 
 Create an Add-in
 ----------------
