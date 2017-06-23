@@ -2,19 +2,37 @@
 >     <b>Important:</b> More coming soon! This section is under construction and might not reflect all the available functionality of the ProjectFrelard library. See the most recent version of the library for more information: <code>tableau-addin-0.0.1.js</code>
 >     
 > </div> 
+  
+#### Frelard Add-in JavaScript Objects
+
+- [tableau.addIn](#tableauaddin)
+- [tableau.addIn.DashboardContent](#tableauaddindashboardcontent)
+- [tableau.addIn.Settings](#tableauaddinsettings)  
+- [tableau.addIn.Environment](#tableauaddinenvironment)  
+- [tableausoftware.Dashboard](#tableausoftwaredashboard)  
+- [tableausoftware.Sheet](#tableausoftwaresheet) 
+- [tableausoftware.Workbook](#tableausoftwareworkbook)  
+
+
+
+
 
 <hr>  
 
 #  tableau.addIn 
 This is the base class and namespace for a Tableau add-in. You declare the type of add in the manifest file (.tflx). A `tableu.addIn` object has only one method, which is used to initialize the add-in. 
  
-### Methods
+## Methods
+[tableau.addIn.initializeAsync()](#initializeasync)   
 
+---
+## initializeAsync()  
+Calls the bootstrapping code to set up communications with Tableau and initializes the add-in.   
 
-initializeAsync()  
->Calls the bootstrapping code to set up communications with Tableau and initializes the add-in.   
-
- 
+**Syntax**
+```
+tableau.addIn.initializeAsync()
+``` 
 #### Parameters   
  
 None
@@ -41,16 +59,24 @@ None
 
 <hr>  
 
-# tableau.addIn.dashboardContent  
+# tableau.addIn.DashboardContent  
 
 The DashboardContent namespace is the parent space for everything related to embedding the add-in into a dashboard. This namespace gives the add-in access to the dashboard it is contained in and access to all the sheets in the dashboard. 
+You can use anything in this namespace if your add-in is registered as a dashboard add-in.
 
-### Methods
+## Methods
 
+[tableau.addIn.dashboardContent](#getdashboard)  
 
-getDashboard()  
->Calls the bootstrapping code to set up communications with Tableau and initializes the add-in.   
+--- 
+## getDashboard()  
+Returns the dashboard object that contains the add-in.   
 
+**Syntax**
+```
+tableau.addIn.dashboardContent.getDashboard()
+
+``` 
  
 #### Parameters   
  
@@ -58,7 +84,7 @@ None
  
 #### Returns
 
-None
+The dashboard object that contains the add-in. 
 
 #### Example
 
@@ -71,7 +97,7 @@ None
 
 <hr>  
 
-## tableau.addIn.Settings  
+# tableau.addIn.Settings  
 
 `tableau.addIn.settings.erase(key)`  
 `tableau.addIn.settings.get(key)`  
@@ -82,7 +108,7 @@ None
 
 <hr>  
 
-### tableau.addIn.Environment  
+# tableau.addIn.Environment  
 
 `tableau.addIn.environment.getApiVersion()`  
 `tableau.addIn.environment.getContext()`  
@@ -95,7 +121,7 @@ None
 
 <hr>  
 
-### tableausoftware.Dashboard
+# tableausoftware.Dashboard
 
 
 `dashboard.getObjects()`  
@@ -119,24 +145,55 @@ None
 
 <hr>  
 
-### tableausoftware.Worksheet 
+# tableausoftware.Worksheet 
 
+Represents a workbook sheet in a workbook or a workbook sheet in the dashboard object. You can get instances of a worksheet object from dashboard objects with the `getWorksheets()` method. 
+
+#### Constructor 
+There is no public constructor. You can get instances of a worksheet object from dashboard objects with the `getWorksheets()` method. 
  
-|     | 
-|:--- |  
-**worksheet.getParentDashboard()**  
+## Methods
 
-Returns the Dashboard object to which this Worksheet belongs (if it’s on a dashboard). Otherwise, it returns null.
+- [worksheet.getParentDashboard()](#getparentdashboard)   
+- [worksheet.getSummaryDataAsync()](#getsummarydataasync)  
+- [worksheet.getUnderlyingDataAsync()](#getunderlyingdataasync)  
 
 
-|     | 
-|:--- |  
-**worksheet.getSummaryDataAsync(options)** 
+
+---
+## getParentDashboard() 
+Returns the dashboard object to which this worksheet belongs.
+
+#### Parameters   
+>None
+ 
+#### Returns
+>Returns the dashboard object.
+
+#### Example
+
+```javascript 
+   // get the dashboard object 
+   var dashboard = worksheet.getParentDashboard() ; 
+
+``` 
+
+---
+## getSummaryDataAsync()   
+Gets aggregated data for the fields used in the currently active sheet and returns it as a `DataTable` object. 
+The method takes an optional parameter, a `GetSummaryDataOptions` object, which is a key/value collection that sets properties for the returned data.  
+
+**Syntax**
+```
+worksheet.getSummaryDataAsync(GetSummaryDataOptions options)
+```
 
 Gets aggregated data for the fields used in the currently active sheet and returns it as a `DataTable` object. 
-The method takes an optional parameter object that sets properties for the returned data.  
+The method takes an optional parameter, a `GetSummaryDataOptions` object, which is a key/value collection that sets properties for the returned data.  
 
-**Options**  
+#### Parameters 
+The `GetSummaryDataOptions` object is a key/value collection or dictionary. 
+ 
 `ignoreAliases` (`bool`)  
 >Do not use aliases specified in the data source in Tableau. Default is false.  
 
@@ -147,12 +204,43 @@ The method takes an optional parameter object that sets properties for the retur
 >The number of rows of data that you want to return. Enter 0 to return all rows.
 
 
+#### Returns
+Returns a `DataTable` for the selected sheet with the aggregated data.
 
-|     | 
-|:--- | 
-**worksheet.getUnderlyingDataAsync(options)**  
+#### Example
 
-**Options**   
+Create the `GetSummaryDataOptions` for the returned data. 
+
+```javascript
+                options = {
+                    maxRows: 10, // Max rows to return. Use 0 to return all rows
+                    ignoreAliases: false,
+                    ignoreSelection: true,
+                };
+```
+Call the method with the options. 
+
+```javascript
+
+ var dataTable = sheet.getSummaryDataAsync(options) ;
+
+```
+
+
+---
+## getUnderlyingDataAsync()   
+
+Gets data for all fields used in the currently active sheet and returns it as a `DataTable` object. 
+The method takes an optional parameter, a `GetUnderlyingDataOptions` object, which is a key/value collection that sets properties for the returned data.  
+
+**Syntax**
+```
+worksheet.getUnderlyingDataAsync(GetUnderlyingDataOptions options)  
+```
+
+#### Parameters 
+The `GetUnderlyingDataOptions` object is a key/value collection or dictionary. 
+ 
 `ignoreAliases` (`bool`)  
 >Do not use aliases specified in the data source in Tableau. Default is false.  
 
@@ -165,4 +253,26 @@ The method takes an optional parameter object that sets properties for the retur
 `maxRows` (`int`)  
 >The number of rows of data that you want to return. Enter 0 to return all rows.
 
+#### Returns
+Returns a `DataTable` for all fields in the selected sheet.
 
+
+#### Example
+
+Create the `GetUnderlyingDataOptions` for the returned data. 
+
+```javascript
+                options = {
+                    maxRows: 10, // Max rows to return. Use 0 to return all rows
+                    ignoreAliases: false,
+                    ignoreSelection: true,
+                    includeAllColumns: false
+                };
+```
+Call the method with the options. 
+
+```javascript
+
+ var dataTable = worksheet.getUnderlyingDataAsync(options) ;
+
+```
