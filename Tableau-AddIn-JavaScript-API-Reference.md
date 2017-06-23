@@ -8,35 +8,32 @@
 #  tableau.addIn 
 This is the base class and namespace for a Tableau add-in. You declare the type of add in the manifest file (.tflx). A `tableu.addIn` object has only one method, which is used to initialize the add-in. 
  
-## Methods
-
-| Signature | Description |
-|:---       | :---
-`tableau.addIn.initializeAsync()`  | Calls the bootstrapping code to set up communications with Tableau and initializes the add-in. 
+### Methods
 
 
 initializeAsync()  
 >Calls the bootstrapping code to set up communications with Tableau and initializes the add-in.   
 
  
-**Parameters**   
+#### Parameters   
  
 None
  
-**Returns**
+#### Returns
 
 None
 
-**Example**
+#### Example
 
-```
+```javascript
     tableau.addIn.initializeAsync().then(function() {
 
       // Initialization succeeded! Do something!
      
     }, function(err) {
 
-      // something went wrong in initialization. Report the error!
+      // Something went wrong in initialization. Report the error!
+      //  console.log("Error while Initializing: ", err.toString()); 
       
     });
 ```
@@ -44,11 +41,33 @@ None
 
 <hr>  
 
-## tableau.addIn.DashboardContent  
+# tableau.addIn.dashboardContent  
 
-The DashboardContent namespace is the parent space for everything related to embedding the add-in into a dashboard. This namespace gives the add-in access to all the 
+The DashboardContent namespace is the parent space for everything related to embedding the add-in into a dashboard. This namespace gives the add-in access to the dashboard it is contained in and access to all the sheets in the dashboard. 
 
-`tableau.addIn.DashboardContent.getDashboard()`  
+### Methods
+
+
+getDashboard()  
+>Calls the bootstrapping code to set up communications with Tableau and initializes the add-in.   
+
+ 
+#### Parameters   
+ 
+None
+ 
+#### Returns
+
+None
+
+#### Example
+
+```javascript 
+   // get the dashboard object 
+   var dashboard = tableau.addIn.dashboardContent.getDashboard(); 
+
+``` 
+
 
 <hr>  
 
