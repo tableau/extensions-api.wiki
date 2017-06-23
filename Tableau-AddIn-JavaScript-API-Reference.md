@@ -1,5 +1,5 @@
 > <div class="alert alert-info">
->     <b>Important:</b> More coming soon! This section is under construction and might not reflect all the available functionality of the ProjectFrelard library. See the most recent version of the library for more information: <code>tableau-addin-0.0.1.js</code>
+>     <b>Important:</b> More coming soon! This section is under construction and might not reflect all the available objects and methods of the ProjectFrelard library. See the most recent version of the library for more information: <code>tableau-addin-0.0.1.js</code>
 >     
 > </div> 
   
