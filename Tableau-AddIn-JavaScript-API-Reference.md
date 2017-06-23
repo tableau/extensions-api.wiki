@@ -27,6 +27,20 @@ None
 
 None
 
+**Example**
+
+```
+    tableau.addIn.initializeAsync().then(function() {
+
+      // Initialization succeeded! Do something!
+     
+    }, function(err) {
+
+      // something went wrong in initialization. Report the error!
+      
+    });
+```
+
 
 <hr>  
 
