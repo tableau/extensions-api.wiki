@@ -40,6 +40,7 @@ The manifest file (`ADDIN-NAME.tflx`) is an XML file that describes the add-in a
 1.  Create a manifest file for your add-in.  
 Name the manifest file for your add-in (for example, `data-table` and save it with the file name extension `.tflx`. The manifest file is an XML file that contains the following elements. For a description of the contents of this file, see [Elements of the manifest file](https://github.com/tableau/ProjectFrelard/wiki/Frelard-Manifest#elements-of-the-manifest-file). An XSD is available for validation on the pre-release website [here](https://prerelease.tableau.com/project/version/item.html?cap=52e2710a0793434d82142736c7ab3029&arttypeid={0DD668AE-472C-4E70-B465-35F7AE0DEB6D}&artid={939493D2-8000-4192-857A-67624CBCC35A}).
 
+```xml
         <?xml version="1.0" encoding="utf-8"?> 
         <manifest manifest-version="0.1" xmlns="http://wwww.tableau.com/xml/addin_manifest">
           <tableau-addin id="com.tableau.addin" addin-version="0.1.0">
@@ -64,6 +65,7 @@ Name the manifest file for your add-in (for example, `data-table` and save it wi
             </resource>
           </resources>
         </manifest>
+```
 
 2.  To make the add-in available in Tableau, you need to place the manifest file in an `Addins` folder in the `My Tableau Repository (Beta)` folder (for example, `c:\User\Name\Documents\My Tableau Repository (Beta)\Addins`). The add-in will appear on a dashboard sheet, under **Add-Ins**.  For information about what goes in the manifest, see [Elements of the manifest file](#elements-of-the-manifest-file). For information about validating the manifest and adding version information, see [Frelard Manifest](https://github.com/tableau/ProjectFrelard/wiki/Frelard-Manifest).
 
@@ -93,7 +95,7 @@ Your web app must include an HTML page. This page should link to the Frelard Jav
 
 2.  Add links to additional JavaScript files and code that you need. You could add the JavaScript code to initialize and call Frelard functions directly in the HTML page. However, in most cases you want to keep this code in a separate file.
 The following is the `index.hml` from the HelloFrelard example.
-       ``` 
+       ```html 
        <!DOCTYPE html>
        <html>
          <head>
@@ -142,7 +144,7 @@ In your JavaScript code (either in your HTML page or in a separate JavaScript fi
 **Example**
 
 In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/ProjectFrelard/tree/master/Examples/HelloFrelard) example, the initialization function instantiates a dashboard add-in. The `then` method calls two callback functions to handle successful initialization or failure. In case of success, the example gets the dashboard object from the add-in, and then calls getName() to display the name of the dashboard sheet in the hosting web page. In case of an error, the error message is displayed.
-
+```javascript    
     // ... 
 
     tableau.addIn.initializeAsync().then(function() {
@@ -158,7 +160,7 @@ In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/P
       $("#resultBox").html("Error while Initializing: " + err.toString());
     }); 
     //  ...  
-
+```
 ------------------------------------------------------------------------
   
 ### What's next?
