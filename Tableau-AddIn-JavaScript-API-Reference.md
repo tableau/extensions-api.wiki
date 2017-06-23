@@ -11,7 +11,7 @@
 - [tableau.addIn.Environment](#tableauaddinenvironment)  
 - [tableausoftware.Dashboard](#tableausoftwaredashboard)  
 - [tableausoftware.Sheet](#tableausoftwaresheet) 
-- [tableausoftware.Workbook](#tableausoftwareworkbook)  
+- [tableausoftware.Worksheet](#tableausoftwareworksheet)   
 
 
 
@@ -29,7 +29,7 @@ This is the base class and namespace for a Tableau add-in. You declare the type 
 ## initializeAsync()  
 Calls the bootstrapping code to set up communications with Tableau and initializes the add-in.   
 
-**Syntax**
+**Syntax**  
 ```
 tableau.addIn.initializeAsync()
 ``` 
@@ -74,8 +74,7 @@ Returns the dashboard object that contains the add-in.
 
 **Syntax**
 ```
-tableau.addIn.dashboardContent.getDashboard()
-
+tableau.addIn.dashboardContent.getDashboard()  
 ``` 
  
 #### Parameters   
@@ -131,7 +130,7 @@ The dashboard object that contains the add-in.
 
 <hr>  
 
-### tableausoftware.Sheet
+# tableausoftware.Sheet
 
 
 `sheet.changeParameterValueAsync(name, value)`  
@@ -163,6 +162,11 @@ There is no public constructor. You can get instances of a worksheet object from
 ---
 ## getParentDashboard() 
 Returns the dashboard object to which this worksheet belongs.
+
+**Syntax**  
+```
+worksheet.getParentDashboard()
+``` 
 
 #### Parameters   
 >None
