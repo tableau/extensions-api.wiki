@@ -143,7 +143,7 @@ In your JavaScript code (either in your HTML page or in a separate JavaScript fi
 
 **Example**
 
-In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/ProjectFrelard/tree/master/Examples/HelloFrelard) example, the initialization function instantiates a dashboard add-in. The `then` method calls two callback functions to handle successful initialization or failure. In case of success, the example gets the dashboard object from the add-in, and then calls getName() to display the name of the dashboard sheet in the hosting web page. In case of an error, the error message is displayed.
+In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/ProjectFrelard/tree/master/Examples/HelloFrelard) example, the initialization function instantiates a dashboard add-in. The `then` method calls two callback functions to handle successful initialization or failure. In case of success, the example gets the dashboard object from the add-in, and then calls `getName()` to display the name of the dashboard sheet in the hosting web page. In case of an error, the error message is displayed.
 ```javascript    
     // ... 
 
