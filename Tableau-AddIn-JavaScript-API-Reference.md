@@ -5,19 +5,40 @@
 
 <hr>  
 
-###  tableau.addIn  
+#  tableau.addIn 
+This is the base class and namespace for a Tableau add-in. You declare the type of add in the manifest file (.tflx). A `tableu.addIn` object has only one method, which is used to initialize the add-in. 
+ 
+## Methods
 
-`tableau.addIn.initializeAsync()`  
+| Signature | Description |
+|:---       | :---
+`tableau.addIn.initializeAsync()`  | Calls the bootstrapping code to set up communications with Tableau and initializes the add-in. 
+
+
+initializeAsync()  
+>Calls the bootstrapping code to set up communications with Tableau and initializes the add-in.   
+
+ 
+**Parameters**   
+ 
+None
+ 
+**Returns**
+
+None
+
 
 <hr>  
 
-### tableau.addIn.DashboardContent  
+## tableau.addIn.DashboardContent  
+
+The DashboardContent namespace is the parent space for everything related to embedding the add-in into a dashboard. This namespace gives the add-in access to all the 
 
 `tableau.addIn.DashboardContent.getDashboard()`  
 
 <hr>  
 
-### tableau.addIn.Settings  
+## tableau.addIn.Settings  
 
 `tableau.addIn.settings.erase(key)`  
 `tableau.addIn.settings.get(key)`  
