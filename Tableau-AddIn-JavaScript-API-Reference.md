@@ -66,7 +66,7 @@ You can use anything in this namespace if your add-in is registered as a dashboa
 
 ## Methods
 
-[tableau.addIn.dashboardContent](#getdashboard)  
+[tableau.addIn.dashboardContent.getDashboard()](#getdashboard)  
 
 --- 
 ## getDashboard()  
