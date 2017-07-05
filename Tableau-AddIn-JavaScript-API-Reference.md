@@ -10,6 +10,7 @@
 - [tableau.addIn.Settings](#tableauaddinsettings)  
 - [tableau.addIn.Environment](#tableauaddinenvironment)  
 - [tableausoftware.Dashboard](#tableausoftwaredashboard)  
+- [tableausoftware.MarksEvent](#tableausoftwaremarksevent)  
 - [tableausoftware.Sheet](#tableausoftwaresheet) 
 - [tableausoftware.Worksheet](#tableausoftwareworksheet)   
 
@@ -126,7 +127,70 @@ The dashboard object that contains the add-in.
 `dashboard.getObjects()`  
 `dashboard.getWorksheets()`
 
+<hr>
 
+# tableausoftware.MarksEvent
+
+## Methods
+
+- [marksevent.getWorksheet()](#getWorksheet)   
+- [marksevent.getMarksAsync()](#getmarksaysnc)  
+
+
+
+## getWorksheet()  
+Returns the worksheet object that is associated with the event.   
+
+**Syntax**
+``` 
+tableausoftware.marksevent.getWorksheet()
+``` 
+
+#### Parameters   
+ 
+None
+ 
+#### Returns
+
+Returns the worksheet object that is associated with the event.
+
+
+#### Example
+
+```javascript 
+   // get the name of the worksheet  
+   const sheetName = marksEvent.getWorksheet().getName(); 
+
+``` 
+
+
+## getMarksAysnc()  
+Returns the selected marks on the worksheet that triggered the event.    
+
+**Syntax**
+```
+tableausoftware.marksevent.getMarksAsync()  
+``` 
+
+
+#### Parameters   
+ 
+None
+ 
+#### Returns
+
+Returns the selected marks on the worksheet that triggered the event. 
+
+
+#### Example
+
+```javascript 
+   // get the selected marks and pass them to an event handler  
+   marksEvent.getMarksAsync().then((selectedMarks) => {
+      this.handleSelectedMarks(selectedMarks, sheetName, true);
+    }); 
+
+``` 
 
 <hr>  
 
