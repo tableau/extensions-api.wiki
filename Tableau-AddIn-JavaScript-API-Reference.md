@@ -10,6 +10,7 @@
 - [tableau.addIn.Settings](#tableauaddinsettings)  
 - [tableau.addIn.Environment](#tableauaddinenvironment)  
 - [tableausoftware.Dashboard](#tableausoftwaredashboard)  
+- [tableausoftware.TableauEvent](#tableausoftwaretableauevent)
 - [tableausoftware.MarksEvent](#tableausoftwaremarksevent)  
 - [tableausoftware.Sheet](#tableausoftwaresheet) 
 - [tableausoftware.Worksheet](#tableausoftwareworksheet)   
@@ -204,8 +205,32 @@ Returns the selected marks on the worksheet that triggered the event.
 `sheet.getSheetType()`    
 `sheet.getSize()`   
 
+<hr>
+
+# tableausoftware.TableauEvent
 
 
+
+# tableausoftware.TableauEventName
+Enumerates the 
+Defines strings passed to the `worksheet.addEventListener` and `worksheet.removeEventListener` methods. The values of the enums are all lowercase strings with no underscores. For example, MARKS_SELECTION is `marksselection`. Either the fully-qualified enum (tableau.TableauEventName.FILTER_CHANGE) or the raw string (filterchange) is acceptable.
+
+ Name | Event Class Passed in the Callback |Description
+ | :---  | :--- | :----
+CUSTOM_VIEW_LOAD | CustomViewEvent  | Raised when a custom view has finished loading. 
+CUSTOM_VIEW_REMOVE  | CustomViewEvent | Raised when the user removes a custom view. 
+CUSTOM_VIEW_SAVE  | CustomViewEvent |  Raised when the user saves a new or existing custom view. 
+CUSTOM_VIEW_SET_DEFAULT  | CustomViewEvent | Raised when a custom view has been made the default view for this  visualization. 
+FILTER_CHANGE | FilterEvent | Raised when any filter has changed state. The worksheet object may not be interactive yet. 
+FIRST_INTERACTIVE | FirstInterActive | This event is raised after the callback function (if any) has been called during initialization.   
+FIRST_VIZ_SIZE_KNOWN | FirstVizSizeKnown |  Raised when the size of the viz (dashboard) is first established.  
+MARKS_SELECTION | MarksEvent | Raised when marks are selected or deselected. 
+MARKS_HIGHLIGHT | MarksHighlight | Raised when marks are highlighted. 
+PARAMETER_VALUE_CHANGE | ParameterEvent | Raised when any parameter has changed state. 
+STORY_POINT_SWITCH | StoryPointSwitchEvent |Raised after a story point becomes active. 
+TAB_SWITCH |  TabSwitchEvent | Raised after the tab switched, but the Viz object may not yet be interactive. 
+TOOLBAR_STATE_CHANGE | ToolBarStateChange | Raised when the state of the specified toolbar button changes. 
+VIZ_RESIZE | VizResizeEvent | Raised every time the frame size is calculated from the available size and the Viz object's published size.  
 <hr>  
 
 # tableausoftware.Worksheet 
@@ -218,6 +243,7 @@ There is no public constructor. You can get instances of a worksheet object from
 ## Methods
 
 - [worksheet.getParentDashboard()](#getparentdashboard)   
+- [worksheet.getSelectedMarksAsync()](#getselectedmarksasync) 
 - [worksheet.getSummaryDataAsync()](#getsummarydataasync)  
 - [worksheet.getUnderlyingDataAsync()](#getunderlyingdataasync)  
 
@@ -244,6 +270,30 @@ worksheet.getParentDashboard()
    // get the dashboard object 
    var dashboard = worksheet.getParentDashboard() ; 
 
+``` 
+
+---
+## getSelectedMarksAsync()   
+Gets the collection of marks that are currently selected.
+
+
+**Syntax**
+```
+worksheet.getSelectedMarksAsync()
+```
+
+#### Parameters 
+None
+
+#### Returns
+If the promise succeeds, the method returns the collection of marks currently selected. 
+
+#### Example
+
+```JavaScript
+sheet.getSelectedMarksAsync().then((selectedMarks) => {
+        this.handleSelectedMarks(selectedMarks, sheetName, false);
+      });
 ``` 
 
 ---
