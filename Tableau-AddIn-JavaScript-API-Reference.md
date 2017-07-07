@@ -141,7 +141,7 @@ Each sheet has its own event listener manager. You add or remove event listeners
 - [eventlistenermanager.removeEventListener()](#removeeventlistener)  
 
 --- 
-## addEventListener(eventName, handler)  
+## addEventListener()  
 Adds an event listener to the sheet for the specified event. You chain this method to the `getEventListenerManager` call. 
 
 **Syntax**
@@ -159,6 +159,9 @@ getEventListenerManager().addEventListener(eventName, handler)
 >Specifies the event listener function to call when the event is triggered.   
 
 
+#### Returns 
+None 
+
 #### Example
 
 ```javascript 
@@ -169,7 +172,7 @@ getEventListenerManager().addEventListener(eventName, handler)
 
 
 --- 
-## removeEventListener(eventName, handler)  
+## removeEventListener()  
 Removes the specified event listener from the worksheet for the specified event. You chain this method to the `getEventListenerManager` call. 
 
 
@@ -182,14 +185,19 @@ getEventListenerManager().removeEventListener(eventName, handler)
 
  
 `eventName` (type **TableauEventName**)  
->Specifies the type of event. See [TableauEventName](#tableausouftwaretableaueventname).  
+>Specifies the type of event. See [TableauEventName](#tableausoftwaretableaueventname).  
 
 `handler` (type **function**)  
 >Specifies the event listener function to call when the event is triggered.   
 
+#### Returns 
+None 
+
+
 <hr> 
 
 # tableausoftware.MarksEvent
+
 
 ## Methods
 
@@ -301,9 +309,23 @@ Returns an event manager instance so that you can add or remove an event listene
 
 # tableausoftware.TableauEvent
 
+## Methods
+
+- [tableauevent.getSheet()](#getsheet)
+- [tableauevent.getEventName()](#geteventname) 
 
 
-# tableausoftware.TableauEventName
+## tableauevent.getSheet()
+Gets the sheet object associated with the event. 
+
+
+## tableauevent.getEventName()  
+Gets the name of the event (a string value). The names of the events are enumerated in [TableauEventName](#tableausouftwaretableaueventname).
+
+
+<hr> 
+
+# tableausoftware.TableauEventName  
 Defines strings passed to the `worksheet.addEventListener` and `worksheet.removeEventListener` methods. The values of the enums are all lowercase strings with no underscores. For example, MARKS_SELECTION is `marksselection`. Either the fully-qualified enum (tableau.TableauEventName.FILTER_CHANGE) or the raw string (filterchange) is acceptable.
 
  Name | Event Class Passed in the Callback |Description
