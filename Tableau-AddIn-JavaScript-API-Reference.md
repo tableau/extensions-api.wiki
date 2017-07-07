@@ -10,6 +10,7 @@
 - [tableau.addIn.Settings](#tableauaddinsettings)  
 - [tableau.addIn.Environment](#tableauaddinenvironment)  
 - [tableausoftware.Dashboard](#tableausoftwaredashboard)  
+- [tableausoftware.EventListenerManager](#tableausoftwareeventlistenermanager)
 - [tableausoftware.TableauEvent](#tableausoftwaretableauevent)
 - [tableausoftware.MarksEvent](#tableausoftwaremarksevent)  
 - [tableausoftware.Sheet](#tableausoftwaresheet) 
@@ -130,15 +131,73 @@ The dashboard object that contains the add-in.
 
 <hr>
 
+# tableausoftware.EventListenerManager
+
+Each sheet has its own event listener manager. You add or remove event listeners using the manager object. 
+
+## Methods
+
+- [eventlistenermanager.addEventListener()](#addeventlistener)   
+- [eventlistenermanager.removeEventListener()](#removeeventlistener)  
+
+--- 
+## addEventListener(eventName, handler)  
+Adds an event listener to the sheet for the specified event. You chain this method to the `getEventListenerManager` call. 
+
+**Syntax**
+```
+getEventListenerManager().addEventListener(eventName, handler)  
+```
+
+#### Parameters 
+
+ 
+`eventName` (type **TableauEventName**)  
+>Specifies the type of event. See [TableauEventName](#tableausouftwaretableaueventname).  
+
+`handler` (type **function**)  
+>Specifies the event listener function to call when the event is triggered.   
+
+
+#### Example
+
+```javascript 
+   // add a marks selection event listener  
+     sheet.getEventListenerManager().addEventListener(tableau.TableauEventName.MARKS_SELECTION, selectionChangedEvent); 
+
+``` 
+
+
+--- 
+## removeEventListener(eventName, handler)  
+Removes the specified event listener from the worksheet for the specified event. You chain this method to the `getEventListenerManager` call. 
+
+
+**Syntax**
+```
+getEventListenerManager().removeEventListener(eventName, handler)  
+```
+
+#### Parameters 
+
+ 
+`eventName` (type **TableauEventName**)  
+>Specifies the type of event. See [TableauEventName](#tableausouftwaretableaueventname).  
+
+`handler` (type **function**)  
+>Specifies the event listener function to call when the event is triggered.   
+
+<hr> 
+
 # tableausoftware.MarksEvent
 
 ## Methods
 
-- [marksevent.getWorksheet()](#getWorksheet)   
+- [marksevent.getWorksheet()](#getworksheet)   
 - [marksevent.getMarksAsync()](#getmarksaysnc)  
 
 
-
+--- 
 ## getWorksheet()  
 Returns the worksheet object that is associated with the event.   
 
@@ -164,7 +223,7 @@ Returns the worksheet object that is associated with the event.
 
 ``` 
 
-
+--- 
 ## getMarksAysnc()  
 Returns the selected marks on the worksheet that triggered the event.    
 
@@ -198,21 +257,21 @@ The selected marks on the worksheet that triggered the event.
 # tableausoftware.Sheet
 
 
+
+## Methods
+
+- [sheet.getEventListenerManager()](#geteventlistnermanager)
+
 `sheet.changeParameterValueAsync(name, value)`    
 `sheet.getName()`  
 `sheet.getParametersAsync()`  
 `sheet.getSheetType()`    
 `sheet.getSize()`   
 
-## Methods
-
-- [sheet.getEventListenerManager()](#geteventlistnermanager)
-
-
 ---
 ## getEventListenerManager()
 
-Each sheet has its own event listener manager, so that you can track multiple events on each sheet. The manager handles adding and removing event listeners. To add an event listener, you first call this method chained with the call to add or remove an event listener. 
+Each sheet has its own event listener manager, which allows you to create more than one event listener on each sheet. The manager handles adding and removing event listeners. To add an event listener, you first call this method chained with the call to add or remove an event listener. 
 
 *Syntax**
 ```
@@ -226,12 +285,13 @@ None
  
 #### Returns
 
-Returns a manager instance so that you can add or remove an event listener.  
+Returns an event manager instance so that you can add or remove an event listener.  
 
 
 #### Example
 
 ```javascript 
+   // example calls the manager and adds an event listener for a marks selection event 
       sheet.getEventListenerManager().addEventListener(tableau.TableauEventName.MARKS_SELECTION, this.selectionChangedEvent);
 
 ``` 
@@ -244,7 +304,6 @@ Returns a manager instance so that you can add or remove an event listener.
 
 
 # tableausoftware.TableauEventName
-Enumerates the 
 Defines strings passed to the `worksheet.addEventListener` and `worksheet.removeEventListener` methods. The values of the enums are all lowercase strings with no underscores. For example, MARKS_SELECTION is `marksselection`. Either the fully-qualified enum (tableau.TableauEventName.FILTER_CHANGE) or the raw string (filterchange) is acceptable.
 
  Name | Event Class Passed in the Callback |Description
