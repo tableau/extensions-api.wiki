@@ -12,6 +12,7 @@
 - [tableausoftware.Dashboard](#tableausoftwaredashboard)  
 - [tableausoftware.EventListenerManager](#tableausoftwareeventlistenermanager)
 - [tableausoftware.TableauEvent](#tableausoftwaretableauevent)
+- [tableausoftware.TableauEventName](#tableausoftwaretableaueventname)
 - [tableausoftware.MarksEvent](#tableausoftwaremarksevent)  
 - [tableausoftware.Sheet](#tableausoftwaresheet) 
 - [tableausoftware.Worksheet](#tableausoftwareworksheet)   
