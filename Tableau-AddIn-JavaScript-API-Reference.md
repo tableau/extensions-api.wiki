@@ -180,7 +180,7 @@ None
  
 #### Returns
 
-Returns the selected marks on the worksheet that triggered the event. 
+The selected marks on the worksheet that triggered the event. 
 
 
 #### Example
@@ -198,12 +198,44 @@ Returns the selected marks on the worksheet that triggered the event.
 # tableausoftware.Sheet
 
 
-`sheet.changeParameterValueAsync(name, value)`  
-`sheet.getEventListenerManager()`  
+`sheet.changeParameterValueAsync(name, value)`    
 `sheet.getName()`  
 `sheet.getParametersAsync()`  
 `sheet.getSheetType()`    
 `sheet.getSize()`   
+
+## Methods
+
+- [sheet.getEventListenerManager()](#geteventlistnermanager)
+
+
+---
+## getEventListenerManager()
+
+Each sheet has its own event listener manager, so that you can track multiple events on each sheet. The manager handles adding and removing event listeners. To add an event listener, you first call this method chained with the call to add or remove an event listener. 
+
+*Syntax**
+```
+tableausoftware.sheet.getEventListenerManager()   
+``` 
+
+
+#### Parameters   
+ 
+None
+ 
+#### Returns
+
+Returns a manager instance so that you can add or remove an event listener.  
+
+
+#### Example
+
+```javascript 
+      sheet.getEventListenerManager().addEventListener(tableau.TableauEventName.MARKS_SELECTION, this.selectionChangedEvent);
+
+``` 
+
 
 <hr>
 
