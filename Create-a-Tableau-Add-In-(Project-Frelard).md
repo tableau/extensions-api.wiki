@@ -143,17 +143,17 @@ In your JavaScript code (either in your HTML page or in a separate JavaScript fi
 
 **Example**
 
-In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/ProjectFrelard/tree/master/Examples/HelloFrelard) example, the initialization function instantiates a dashboard add-in. The `then` method calls two callback functions to handle successful initialization or failure. In case of success, the example gets the dashboard object from the add-in, and then calls `getName()` to display the name of the dashboard sheet in the hosting web page. In case of an error, the error message is displayed.
+In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/ProjectFrelard/tree/master/Examples/HelloFrelard) example, the initialization function instantiates a dashboard add-in. The `then` method calls two callback functions to handle successful initialization or failure. In case of success, the example gets the dashboard object from the add-in, and then accesses the `name` property  to display the name of the dashboard sheet in the hosting web page. In case of an error, the error message is displayed.
 ```javascript    
     // ... 
 
     tableau.addIn.initializeAsync().then(function() {
 
       // Initialization succeeded! Get the dashboard's name
-      var dashboard = tableau.addIn.dashboardContent.getDashboard(); 
+      var dashboard = tableau.addIn.dashboardContent.dashboard; 
 
       // Display the results in the UI
-      $("#resultBox").html("I'm running in a dashboard named <strong>" + dashboard.getName() + "</strong>");
+      $("#resultBox").html("I'm running in a dashboard named <strong>" + dashboard.name + "</strong>");
     }, function(err) {
 
       // something went wrong in initialization
@@ -164,6 +164,8 @@ In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/P
 ------------------------------------------------------------------------
   
 ### What's next?
+
+For a full API reference, please open docs/index.html from the repository in a web browser.
 
 For more information about how you can use Project Frelard, see the [React Example](https://github.com/tableau/ProjectFrelard/tree/master/Examples/ReactJs) add-ins or the [HelloFrelard add-in](https://github.com/tableau/ProjectFrelard/tree/master/Examples/HelloFrelard) example.   
 
