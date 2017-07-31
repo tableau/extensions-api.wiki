@@ -16,7 +16,7 @@ Listening to an event is done by calling the `addEventListener(type, callback)` 
 In most cases, you can create an event listener by chaining the methods to the sheet object. In the following example, the name of the event is `tableau.TableauEventName.MARKS_SELECTION` or `marksselection`. When a user selects or deselects marks in the sheet, a `MarksEvent` is raised, and the callback method `selectionChangedEvent` is called to handle the event. 
 
 ```javascript   
-sheet.getEventListenerManager().addEventListener(tableau.TableauEventName.MARKS_SELECTION, selectionChangedEvent);
+sheet.getEventListenerManager().addEventListener(tableau.TableauEventName.MarksSelection, selectionChangedEvent);
 ```  
 
 For more information, check out the SelectedMarksDemo.
