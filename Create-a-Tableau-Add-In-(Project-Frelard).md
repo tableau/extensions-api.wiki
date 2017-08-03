@@ -13,8 +13,9 @@ An add-in, or extension, consists of a manifest file and a web page that uses a 
     -   [Create a manifest file](#create-a-manifest-file)
     -   [Create your web app](#create-your-web-app)
     -   [Initialize the add-in and call Frelard API functions](#initialize-the-add-in-and-call-frelard-api-functions)
--   [Tableau-AddIn (Frelard) JavaScript API Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference)
 -   [What's next?](#whats-next) 
+
+> **Note:** For information about the Frelard API reference docs, see [API Reference](https://github.com/tableau/ProjectFrelard#api-reference). 
 
 Download and install Tableau Desktop (for Frelard)
 --------------------------------------------------
@@ -165,10 +166,9 @@ In this code snippet from the [HelloFrelard add-in](https://github.com/tableau/P
   
 ### What's next?
 
-For a full API reference, please open docs/index.html from the repository in a web browser.
+For a full, interactive API reference for Frelard, clone this repository and open `docs/index.html` in a web browser.
 
 For more information about how you can use Project Frelard, see the [React Example](https://github.com/tableau/ProjectFrelard/tree/master/Examples/ReactJs) add-ins or the [HelloFrelard add-in](https://github.com/tableau/ProjectFrelard/tree/master/Examples/HelloFrelard) example.   
 
-For a list of the API functions in Frelard (this will evolve regularly), see [Tableau-AddIn-JavaScript-API-Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference)
 
 For information about debugging your add-in, see [Debugging Your Add-In](https://github.com/tableau/ProjectFrelard/wiki/Debugging-Your-Add-In).
