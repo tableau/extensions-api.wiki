@@ -9,7 +9,10 @@ Listening to an event is done by calling the `addEventListener(type, callback)` 
 
 1. Get the sheet object that you want to observe (this could be an individual sheet, or it could be the whole dashboard). 
 2. Get the event listener manager for the sheet object, by calling `getEventListenerManager()`. 
-3. Add the event listener by calling `addEventListener` and specifying the name of the event and the callback method to call. The name of the event must be one of the supported types defined in the `TableauEventName` enumeration. See the [API Reference](https://github.com/tableau/ProjectFrelard/wiki/Tableau-AddIn-JavaScript-API-Reference). The callback method must handle the event object raised.
+3. Add the event listener by calling `addEventListener` and specifying the name of the event and the callback method to call. The name of the event must be one of the supported types defined in the `TableauEventName` enumeration. The callback method must handle the event object raised.
+
+> **Note:** For information about the Frelard API reference docs, see [API Reference](https://github.com/tableau/ProjectFrelard#api-reference). 
+
 
 ### Example 
 
