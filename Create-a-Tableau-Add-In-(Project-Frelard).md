@@ -82,17 +82,17 @@ The web app you create controls and interacts with the Tableau dashboard objects
 
 #### Download the Frelard JavaScript library
 
-1.  Download the JavaScript library (`tableau-addin-0.0.1.js`).  If you clone or download the ProjectFrelard repository, you can find the library in the examples folder (`ProjectFrelard/Examples/ReactJs/src/addin/` or `ProjectFrelard/Examples/HelloFrelard/`). The Frelard JavaScript library is also available from from the **Project Frelard Pre-alpha SDK** on [https://prerelease.tableau.com](https://prerelease.tableau.com). 
+1.  Download the JavaScript library (for example, `tableau-addin-0.3.0.js`).  If you clone or download the ProjectFrelard repository, you can find the library in the examples folder (`ProjectFrelard/Examples/ReactJs/src/addin/` or `ProjectFrelard/Examples/HelloFrelard/`). The Frelard JavaScript library is also available from from the **Project Frelard Pre-alpha SDK** on [https://prerelease.tableau.com](https://prerelease.tableau.com). 
 2.  Save the file so that it is available and can be referenced on the hosting HTML page on your web server.
 
 #### Create the host HTML page
 
 Your web app must include an HTML page. This page should link to the Frelard JavaScript library and to any other JavaScript, CSS, or HTML resources your app requires.
 
-1.  In the HTML page, add a link to the Frelard JavaScript library (`tableau-addin-0.0.1.js`).
+1.  In the HTML page, add a link to the Frelard JavaScript library (for example, `tableau-addin-0.3.0.js`).
     
        <!-- Frelard AddIn Library  -->
-        <script src="./tableau-addin-0.0.1.js"></script>
+        <script src="./tableau-addin-0.3.0.js"></script>
 
 2.  Add links to additional JavaScript files and code that you need. You could add the JavaScript code to initialize and call Frelard functions directly in the HTML page. However, in most cases you want to keep this code in a separate file.
 The following is the `index.hml` from the HelloFrelard example.
@@ -113,7 +113,7 @@ The following is the `index.hml` from the HelloFrelard example.
            <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" ></script>
 
            <!-- Frelard AddIn Library  -->
-           <script src="./tableau-addin-0.0.1.js"></script>
+           <script src="./tableau-addin-0.3.0.js"></script>
 
            <!-- Our add-in's code -->
            <script src="./hello-frelard.js"></script>
