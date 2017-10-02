@@ -1,6 +1,6 @@
-The AddIn manifest (a .tflx file) contains metadata for the add-in and is used for registration.  
+The Extension manifest (a .tflx file) contains metadata for the extension and is used for registration.  
 For details about a manifest or its fields, see the [Sample Manifest File](#sample-manifest-file) and [Elements of the Manifest File](#elements-of-the-manifest-file).  
-For documentation about creating a manifest file, see [Create a Tableau Add-In](https://github.com/tableau/ProjectFrelard/wiki/Create-a-Tableau-Add-In-(Project-Frelard)#create-a-manifest-file).
+For documentation about creating a manifest file, see [Create a Tableau Extension](https://github.com/tableau/extensions-api/wiki/Create-a-Tableau-Extension#create-a-manifest-file).
 
 ## XSD Validation
 The manifest is an XML based file. We have provided an XSD that can be used to validate the user defined XML. The XSD is available [here](https://prerelease.tableau.com/project/version/item.html?cap=52e2710a0793434d82142736c7ab3029&arttypeid={0DD668AE-472C-4E70-B465-35F7AE0DEB6D}&artid={939493D2-8000-4192-857A-67624CBCC35A}). It is highly recommended that the manifest XML is validated before use. 
@@ -9,7 +9,7 @@ The manifest is an XML based file. We have provided an XSD that can be used to v
 The versioning of the manifest is designed to be semantically simple and support compatibility. The version follows the [Major].[Minor] format. Minor upgrades are backwards compatible while major upgrades involve breaking changes. 
 
 ## Error Reporting
-The error reporting for the invalid XML is still work in progress. For the pre-alpha release, an invalid XML will fail silently and won't be included in the list of available AddIns. This is another important reason to use the XSD for validation before using the AddIn manifest.
+The error reporting for the invalid XML is still work in progress. For the pre-alpha release, an invalid XML will fail silently and won't be included in the list of available Extensions. This is another important reason to use the XSD for validation before using the Extension manifest.
 
 ## Sample Manifest File
 
@@ -64,7 +64,7 @@ The error reporting for the invalid XML is still work in progress. For the pre-a
 </tr>
 <tr class="odd">
 <td><code>tableau-addin</code></td>
-<td>The root element that contains the options for the add-in. The <code>tableau-addin</code> includes the <code>id</code> attribute, which follows the reverse domain name pattern (<code>com.tableau.addin</code>), and add-in version number attribute. These attributes are required.</td>
+<td>The root element that contains the options for the extension. The <code>tableau-addin</code> includes the <code>id</code> attribute, which follows the reverse domain name pattern (<code>com.tableau.addin</code>), and add-in version number attribute. These attributes are required.</td>
 </tr>
 <tr class="even">
 <td><code>addin-version</code></td>
@@ -76,19 +76,19 @@ The error reporting for the invalid XML is still work in progress. For the pre-a
 </tr>
 <tr class="even">
 <td><code>name</code></td>
-<td>The name of the add-in as it appears in the under <strong>Add-Ins</strong> on a dashboard sheet. To provide localized text, specify the name of the resource-id and provide the text strings in the resources element of the manifest (see the manifest example). You can provide localized strings for name and description.</td>
+<td>The name of the extension as it appears under <strong>Extensions</strong> on a dashboard sheet. To provide localized text, specify the name of the resource-id and provide the text strings in the resources element of the manifest (see the manifest example). You can provide localized strings for name and description.</td>
 </tr>
 <tr class="odd">
 <td><code>description</code></td>
-<td>A short description of the add-in.</td>
+<td>A short description of the extension.</td>
 </tr>
 <tr class="even">
 <td><code>addin-type</code></td>
-<td>Specifies the type of add-in. Currently, the only type supported is <code>dashboard-addin</code>.</td>
+<td>Specifies the type of extension. Currently, the only type supported is <code>dashboard-addin</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>author</code></td>
-<td>Specifies metadata about the author of the add-in, including <code>name</code>, <code>email</code> address, <code>organization</code>, and <code>website</code>. The <code>name</code> attribute is required.</td>
+<td>Specifies metadata about the author of the extension, including <code>name</code>, <code>email</code> address, <code>organization</code>, and <code>website</code>. The <code>name</code> attribute is required.</td>
 </tr>
 <tr class="even">
 <td><code>source-location</code></td>
@@ -100,7 +100,7 @@ The error reporting for the invalid XML is still work in progress. For the pre-a
 </tr>
 <tr class="even">
 <td><code>icon</code></td>
-<td>If specified, the icon is what appears under <strong>Add-Ins</strong> on a dashboard sheet. The icon must be a 64x64 pixel PNG file that is Base64 encoded. If you need an encoder, see <a href="https://www.base64-image.de/" class="uri">https://www.base64-image.de/</a></td>
+<td>If specified, the icon is what appears under <strong>Extensions</strong> on a dashboard sheet. The icon must be a 64x64 pixel PNG file that is Base64 encoded. If you need an encoder, see <a href="https://www.base64-image.de/" class="uri">https://www.base64-image.de/</a></td>
 </tr>
 <tr class="odd">
 <td><code>resources</code></td>
@@ -108,7 +108,7 @@ The error reporting for the invalid XML is still work in progress. For the pre-a
 </tr>
 <tr class="even">
 <td><code>min-api-version</code></td>
-<td>Specifies the minimum API version required to run the Add In. This field is not yet used in this alpha version. Versioning support is still in progress</td>
+<td>Specifies the minimum API version required to run the Extension. This field is not yet used in this alpha version. Versioning support is still in progress</td>
 </tr>
 </tbody>
 </table>
