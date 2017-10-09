@@ -8,10 +8,9 @@ Listening to an event is done by calling the `addEventListener(type, callback)` 
 ## Add an event listener  
 
 1. Get the sheet object that you want to observe (this could be an individual sheet, or it could be the whole dashboard). 
-2. Get the event listener manager for the sheet object, by calling `getEventListenerManager()`. 
-3. Add the event listener by calling `addEventListener` and specifying the name of the event and the callback method to call. The name of the event must be one of the supported types defined in the `TableauEventName` enumeration. The callback method must handle the event object raised.
+2. Add the event listener by calling `addEventListener` and specifying the name of the event and the callback method to call. The name of the event must be one of the supported types defined in the `TableauEventName` enumeration. The callback method must handle the event object raised.
 
-> **Note:** For information about the API reference docs, see [API Reference](https://github.com/tableau/extensions-api#api-reference). 
+> **Note:** For information about the API reference docs, see [API Reference](https://tableau.github.io/extensions-api/docs/interfaces/eventlistenermanager.html). 
 
 
 ### Example 
