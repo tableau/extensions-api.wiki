@@ -15,10 +15,15 @@ Listening to an event is done by calling the `addEventListener(type, callback)` 
 
 ### Example 
 
-In most cases, you can create an event listener by chaining the methods to the sheet object. In the following example, the name of the event is `tableau.TableauEventName.MARKS_SELECTION` or `marksselection`. When a user selects or deselects marks in the sheet, a `MarksEvent` is raised, and the callback method `selectionChangedEvent` is called to handle the event. 
+In most cases, you can create an event listener by chaining the methods to the sheet object. In the following example, the name of the event is `tableau.TableauEventType.FilterChanged` or a `FilterChanged` event. When a user changes filters in the sheet, a `FilterChanged` is raised, and the callback method `filterChangedHandler` is called to handle the event. 
 
 ```javascript   
-sheet.getEventListenerManager().addEventListener(tableau.TableauEventName.MarksSelection, selectionChangedEvent);
+// ...
+// Add filter event to each worksheet.  AddEventListener returns a function that will
+// remove the event listener when called.
+   let unregisterHandlerFunction = worksheet.addEventListener(tableau.TableauEventType.FilterChanged, filterChangedHandler);
+   unregisterHandlerFunctions.push(unregisterHandlerFunction);
+// ...
 ```  
 
-For more information, check out the SelectedMarksDemo.
+For more information, check out the example extension, Filtering.
