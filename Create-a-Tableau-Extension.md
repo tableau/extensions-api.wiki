@@ -166,9 +166,8 @@ In this code snippet from the [HelloFrelard extension](https://github.com/tablea
   
 ### What's next?
 
-For a full, interactive API reference, clone this repository and open `docs/index.html` in a web browser.
+[API Reference](https://tableau.github.io/extensions-api/docs/index.html).
 
-For more information about how you can use the Extensions API, see the [React Example](https://github.com/tableau/extensions-api/tree/master/Examples/ReactJs) extensions or the [HelloFrelard extension](https://github.com/tableau/extensions-api/tree/master/Examples/HelloFrelard) example.   
-
+For more information about how you can use the Extensions API, see the  [Tutorial](https://github.com/tableau/extensions-api/tree/master/Tutorial) and [Samples](https://github.com/tableau/extensions-api/tree/master/Samples). 
 
 For information about debugging your extension, see [Debugging Your extension](https://github.com/tableau/extensions-api/wiki/Debugging-Your-extension).
