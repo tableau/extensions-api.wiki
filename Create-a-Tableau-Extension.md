@@ -39,7 +39,7 @@ To create an extension you need the following components.
 The manifest file (`ADDIN-NAME.tflx`) is an XML file that describes the extension and provides information to register the extension with Tableau. When they are installed, the registered extensions appear in the **extension** pane of the dashboard.
 
 1.  Create a manifest file for your extension.  
-Name the manifest file for your extension (for example, `data-table` and save it with the file name extension `.tflx`. The manifest file is an XML file that contains the following elements. For a description of the contents of this file, see [Elements of the manifest file](https://github.com/tableau/extensions-api/wiki/Frelard-Manifest#elements-of-the-manifest-file). An XSD is available for validation on the pre-release website [here](https://prerelease.tableau.com/project/version/item.html?cap=52e2710a0793434d82142736c7ab3029&arttypeid={0DD668AE-472C-4E70-B465-35F7AE0DEB6D}&artid={939493D2-8000-4192-857A-67624CBCC35A}).
+Name the manifest file for your extension (for example, `data-table` and save it with the file name extension `.tflx`. The manifest file is an XML file that contains the following elements. For a description of the contents of this file, see [Elements of the manifest file](https://github.com/tableau/extensions-api/wiki/Extensions-API-Manifest#elements-of-the-manifest-file). An XSD is available for validation on the pre-release website [here](https://prerelease.tableau.com/project/version/item.html?cap=52e2710a0793434d82142736c7ab3029&arttypeid={0DD668AE-472C-4E70-B465-35F7AE0DEB6D}&artid={939493D2-8000-4192-857A-67624CBCC35A}).
 
 ```xml
         <?xml version="1.0" encoding="utf-8"?> 
