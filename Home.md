@@ -5,7 +5,7 @@ You are encouraged to use them and also contribute to make them better.
 
 Use [Issues](https://github.com/tableau/extensions-api/issues) to log any problems or bugs you encounter in the docs or example code. 
 
-![tflex the trex](https://github.com/tableau/extensions-api/blob/master/assets/tflx.png)  
+![tflex the trex](https://github.com/tableau/extensions-api/blob/master/assets/flex.png)  
 
 ***
 
