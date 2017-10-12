@@ -1,5 +1,5 @@
 # Remote Debugging Javascript & HTML
-The Extensions API embeds a webpage and runs a Chromium based browser inside of Tableau. Luckily, you can```` debug this web browser using Chromium's remote debugging abilities.
+The Extensions API embeds a webpage and runs a Chromium based browser inside of Tableau. Luckily, you can debug this web browser using Chromium's remote debugging abilities.
 
 ## Set up Tableau for debugging (Windows)
 
