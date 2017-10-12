@@ -48,7 +48,7 @@ It can be difficult to hit breakpoints which occur during the loading of your pa
 1. In the **Debug Options** dropdown menu, select **Pause Before Loading**.
 2. Reload your extension (**Debug Options** > **Reload**)
 3. In Chromium, go to the debugging homepage ([http://localhost:8696](http://localhost:8696)). 
-4. To attach to the browser instance, click the frist item listed (it will be completely blank, but it is really there, and the selection is visible when you click on it). 
+4. To attach to the browser instance, click the first item listed (it will be completely blank, but it is really there, and the selection is visible when you click on it). 
 4. Click the **Sources** tab in Chromium, under **Event Listener Breakpoints**, click **Script** and enable the **Script First Statement** breakpoint.
 5. Back in Tableau, click the extension zone to load your page.
 6. The debugger will pause each time the first statement of a script runs allowing you to debug the startup process
